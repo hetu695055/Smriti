@@ -17,3 +17,4 @@ This folder tracks progressive, professionally structured engineering phases for
 | 09 | Automated Testing, Ethics & Production Readiness | [phase_09_testing_ethics_and_readiness.md](phase_09_testing_ethics_and_readiness.md) | Completed (2026-12-19) |
 | 10 | Dataset Curation, Leakage Checks & Dual-Stage Training | [phase_10_dataset_curation_and_training.md](phase_10_dataset_curation_and_training.md) | Completed (2026-12-19) |
 | 11 | Compression Benchmarking, Demo Seeding & One-Click Launch | [phase_11_benchmarking_demo_and_launch.md](phase_11_benchmarking_demo_and_launch.md) | Completed (2026-12-19) |
+| 12 | Acceptance Checklist, Roadmap & Final Sign-Off | [phase_12_acceptance_and_roadmap.md](phase_12_acceptance_and_roadmap.md) | Completed (2026-12-19) |
