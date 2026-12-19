@@ -16,3 +16,4 @@ This folder tracks progressive, professionally structured engineering phases for
 | 08 | Edge ONNX Export & City-Scale Savings Modeling | [phase_08_edge_onnx_and_savings.md](phase_08_edge_onnx_and_savings.md) | Completed (2026-12-19) |
 | 09 | Automated Testing, Ethics & Production Readiness | [phase_09_testing_ethics_and_readiness.md](phase_09_testing_ethics_and_readiness.md) | Completed (2026-12-19) |
 | 10 | Dataset Curation, Leakage Checks & Dual-Stage Training | [phase_10_dataset_curation_and_training.md](phase_10_dataset_curation_and_training.md) | Completed (2026-12-19) |
+| 11 | Compression Benchmarking, Demo Seeding & One-Click Launch | [phase_11_benchmarking_demo_and_launch.md](phase_11_benchmarking_demo_and_launch.md) | Completed (2026-12-19) |
