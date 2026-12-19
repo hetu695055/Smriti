@@ -1,0 +1,84 @@
+safety:
+  p0_margin_before_seconds: 5.0
+  p0_margin_after_seconds: 5.0
+  p1_score_threshold: 0.28
+  p1_neighbor_seconds: 4.0
+  never_compress_cameras: []
+  min_quality_cameras: {}
+
+motion:
+  active_threshold: 0.035
+
+profiles:
+  safe:
+    p0:
+      mode: copy_or_crf
+      crf: 14
+      preset: medium
+      fps: null
+      scale_height: null
+    p1:
+      crf: 22
+      preset: fast
+      fps: null
+      scale_height: null
+    p2:
+      crf: 28
+      preset: fast
+      fps: null
+      scale_height: null
+    p3:
+      crf: 32
+      preset: fast
+      fps: 10
+      scale_height: 480
+
+  balanced:
+    p0:
+      mode: copy_or_crf
+      crf: 14
+      preset: medium
+      fps: null
+      scale_height: null
+    p1:
+      crf: 24
+      preset: fast
+      fps: null
+      scale_height: null
+    p2:
+      crf: 31
+      preset: fast
+      fps: null
+      scale_height: null
+    p3:
+      crf: 36
+      preset: fast
+      fps: 8
+      scale_height: null
+
+  aggressive:
+    p0:
+      mode: copy_or_crf
+      crf: 18
+      preset: medium
+      fps: null
+      scale_height: null
+    p1:
+      crf: 26
+      preset: fast
+      fps: null
+      scale_height: null
+    p2:
+      crf: 33
+      preset: faster
+      fps: 15
+      scale_height: 480
+    p3:
+      crf: 40
+      preset: faster
+      fps: 5
+      scale_height: 320
+
+verification:
+  min_p0_vmaf: 95.0
+  min_redetection_recall: 0.98

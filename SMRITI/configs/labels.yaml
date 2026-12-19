@@ -1,0 +1,51 @@
+# Unified SMRITI taxonomy mapped from UCF-Crime (14 folders) and auxiliary datasets.
+# Binary head: 0 = normal, 1 = abnormal (any non-normal class).
+
+classes:
+  - id: 0
+    name: normal
+    keywords: ["normal", "routine", "safe"]
+    color: "#22c55e"
+    ucf_sources: ["NormalVideos", "Normal_Videos_event", "Testing_Normal_Videos_Anomaly"]
+
+  - id: 1
+    name: fight
+    keywords: ["fight", "assault", "violence", "abuse", "brawl"]
+    color: "#f97316"
+    ucf_sources: ["Fighting", "Assault", "Abuse"]
+
+  - id: 2
+    name: robbery_theft
+    keywords: ["robbery", "theft", "burglary", "stealing", "shoplifting"]
+    color: "#eab308"
+    ucf_sources: ["Robbery", "Burglary", "Stealing", "Shoplifting"]
+
+  - id: 3
+    name: weapon_shooting
+    keywords: ["weapon", "gun", "shooting", "knife", "firearm"]
+    color: "#dc2626"
+    ucf_sources: ["Shooting"]
+
+  - id: 4
+    name: fire_explosion
+    keywords: ["fire", "smoke", "arson", "explosion", "blast"]
+    color: "#ef4444"
+    ucf_sources: ["Arson", "Explosion"]
+
+  - id: 5
+    name: accident
+    keywords: ["accident", "crash", "collision", "traffic"]
+    color: "#8b5cf6"
+    ucf_sources: ["RoadAccidents"]
+
+  - id: 6
+    name: stampede_crowd
+    keywords: ["stampede", "riot", "crowd", "panic"]
+    color: "#ec4899"
+    ucf_sources: []
+
+  - id: 7
+    name: vandalism_arrest
+    keywords: ["vandalism", "arrest", "damage", "trespass"]
+    color: "#06b6d4"
+    ucf_sources: ["Vandalism", "Arrest"]

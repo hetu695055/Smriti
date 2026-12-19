@@ -1,0 +1,33 @@
+model:
+  checkpoint_path: checkpoints/video_classifier/best.pt
+  backbone: videomae
+  pretrained_id: MCG-NJU/videomae-base-finetuned-kinetics
+  num_frames: 16
+  image_size: 224
+  device: auto
+
+specialists:
+  fire_yolo_weights: weights/fire_smoke_yolov8n.pt
+  weapon_yolo_weights: weights/weapon_yolov8n.pt
+  yolo_conf_threshold: 0.35
+  consecutive_hits_n: 4
+  consecutive_window_m: 8
+  enabled: true
+
+windowing:
+  window_seconds: 4.0
+  stride_seconds: 1.0
+  batch_size: 8
+
+events:
+  smooth_kernel: 5
+  t_high: 0.58
+  t_low: 0.38
+  min_gap_seconds: 2.0
+  merge_gap_seconds: 3.0
+  min_event_seconds: 2.0
+  clip_padding_seconds: 2.0
+
+motion:
+  downscale_width: 160
+  active_threshold: 0.035

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMRITI — Smart Surveillance Event Review &amp; Priority Compression</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Command Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-row">
+          <h1>SMRITI</h1>
+          <span class="version-pill">ICCC Prototype</span>
+        </div>
+        <p class="subtitle">Detect &rarr; Compress &rarr; Search &bull; Smart Surveillance Event Review &amp; Priority Compression</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="notice-banner" role="status">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </svg>
+        <span>Assistive AI Only &mdash; Human Operator Review Required</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Navigation & Media Rail -->
+    <aside class="sidebar">
+      <!-- 1. Upload CCTV Video -->
+      <section class="card sidebar-card">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <h2>Upload CCTV Footage</h2>
+        </div>
+        <form id="uploadForm">
+          <label for="videoFile" class="dropzone" id="dropzone">
+            <input type="file" id="videoFile" accept=".mp4,.avi,.mkv,.mov,.webm,.m4v" required />
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span id="dropzoneLabel" class="dropzone-title">Choose or drop video file</span>
+            <span class="dropzone-hint">MP4, AVI, MKV, MOV, WEBM</span>
+          </label>
+          <button type="submit" class="btn primary full-width">
+            Upload &amp; Analyse
+          </button>
+        </form>
+        <div id="uploadProgressWrap" class="progress-wrap hidden">
+          <div class="progress-label">
+            <span id="progressStage">Uploading...</span>
+            <span id="progressPct" class="mono">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <small id="progressEta" class="muted mono"></small>
+        </div>
+      </section>
+
+      <!-- 2. Processed Videos -->
+      <section class="card sidebar-card">
+        <div class="card-header-between">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <h2>Processed Videos</h2>
+          </div>
+          <span id="videoCountBadge" class="count-pill">0</span>
+        </div>
+        <div id="videoList" class="video-list"></div>
+      </section>
+
+      <!-- 3. Search Across All Tiers -->
+      <section class="card sidebar-card">
+        <div class="card-header">
+          <span class="step-badge">3</span>
+          <h2>Global Tier Search</h2>
+        </div>
+        <div class="search-row">
+          <input type="text" id="globalSearchInput" placeholder="fire, fight, weapon, robbery..." />
+          <button id="globalSearchBtn" class="btn primary">Search</button>
+        </div>
+        <div class="quick-tags" aria-label="Quick search keywords">
+          <button type="button" class="quick-tag" data-query="fire">fire</button>
+          <button type="button" class="quick-tag" data-query="fight">fight</button>
+          <button type="button" class="quick-tag" data-query="robbery">robbery</button>
+          <button type="button" class="quick-tag" data-query="weapon">weapon</button>
+          <button type="button" class="quick-tag" data-query="accident">accident</button>
+        </div>
+        <div id="globalSearchResults" class="search-results">
+          <p class="muted empty-hint">Search incidents across HOT, WARM, and COLD storage.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Workspace -->
+    <section class="workspace">
+      <!-- Top Workspace Navigation Tabs -->
+      <div class="workspace-toolbar">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="playerTab" role="tab" aria-selected="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Player &amp; Incidents
+          </button>
+          <button class="tab" data-tab="compressionTab" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            Smart Compression &amp; Tiers
+          </button>
+          <button class="tab" data-tab="guideTab" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            How SMRITI Works
+          </button>
+        </nav>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div id="summaryCard" class="summary-strip">
+        <div class="summary-empty">
+          <span>Select a processed video from the left panel or upload new CCTV footage to begin review.</span>
+        </div>
+      </div>
+
+      <!-- Tab 1: Player & Events -->
+      <div id="playerTab" class="tab-panel active">
+        <div class="card player-card">
+          <div class="video-frame">
+            <video id="videoPlayer" controls preload="metadata"></video>
+          </div>
+          <div class="timeline-section">
+            <div class="timeline-header">
+              <span class="timeline-title">Incident Timeline <span class="muted">(click any marker to seek)</span></span>
+              <div id="timelineLegend" class="legend"></div>
+            </div>
+            <div id="eventTimeline" class="timeline-bar"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-title-group">
+              <h2>Detected Abnormal Events</h2>
+              <span id="eventsCountLabel" class="count-pill">0</span>
+            </div>
+            <div class="filters">
+              <input type="text" id="labelFilter" placeholder="Filter label or keyword..." />
+              <label class="slider-label">
+                <span>Min Confidence: <strong id="confVal" class="mono">0.00</strong></span>
+                <input type="range" id="confSlider" min="0" max="1" step="0.05" value="0" />
+              </label>
+            </div>
+          </div>
+          <div id="eventsList" class="events-list">
+            <p class="muted empty-hint">No video selected.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Smart Compression & Storage Tiers -->
+      <div id="compressionTab" class="tab-panel">
+        <div class="card">
+          <div class="compress-controls">
+            <div>
+              <h2>Priority-Based Smart Compression (H.265)</h2>
+              <p class="muted">Incidents (P0 &plusmn;5s) remain untouched/near-lossless; routine footage scales down by motion.</p>
+            </div>
+            <div class="control-group">
+              <select id="compressProfile" aria-label="Compression Profile">
+                <option value="safe">Safe Profile</option>
+                <option value="balanced" selected>Balanced Profile</option>
+                <option value="aggressive">Aggressive Profile</option>
+              </select>
+              <select id="compressEncoder" aria-label="Video Encoder">
+                <option value="x265" selected>libx265 (CPU, best ratio)</option>
+                <option value="nvenc">hevc_nvenc (GPU, fast)</option>
+              </select>
+              <button id="runCompressBtn" class="btn primary">Run Smart Compression</button>
+              <a id="downloadCompressedBtn" class="btn hidden" target="_blank">Download Compressed MP4</a>
+            </div>
+          </div>
+
+          <div id="compressAlert" class="alert hidden"></div>
+
+          <div id="compressMetrics" class="metrics-grid"></div>
+          <div id="sizeComparisonWrap" class="size-bars hidden"></div>
+
+          <div class="timeline-section">
+            <div class="timeline-header">
+              <span class="timeline-title">Priority Map</span>
+              <div class="legend">
+                <span class="legend-item"><i class="swatch" style="background:#ef4444"></i>P0 Incident (&plusmn;5s)</span>
+                <span class="legend-item"><i class="swatch" style="background:#f59e0b"></i>P1 Uncertain / Neighbor</span>
+                <span class="legend-item"><i class="swatch" style="background:#38bdf8"></i>P2 Routine Active</span>
+                <span class="legend-item"><i class="swatch" style="background:#475569"></i>P3 Routine Idle</span>
+              </div>
+            </div>
+            <div id="priorityTimeline" class="timeline-bar"></div>
+          </div>
+
+          <div id="priorityTableWrap" class="table-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Side-by-Side Frame Quality Check</h2>
+            <p class="muted">Visual verification comparing original vs compressed frames for an incident (P0) and routine scene.</p>
+          </div>
+          <div id="frameCompareGrid" class="compare-grid">
+            <p class="muted empty-hint">Run Smart Compression to generate side-by-side frame comparisons.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="compress-controls">
+            <div>
+              <h2>HOT / WARM / COLD Storage Tiers</h2>
+              <p class="muted">Policy-driven lifecycle tiering (retention days are placeholders pending ICCC policy).</p>
+            </div>
+            <div class="control-group">
+              <input type="number" id="simAgeDays" placeholder="Sim age (days)" min="0" step="1" style="width:140px" />
+              <button id="runTieringBtn" class="btn primary">Run Tiering Policy</button>
+            </div>
+          </div>
+          <div id="tiersGrid" class="tiers-grid"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: System Guide & Architecture -->
+      <div id="guideTab" class="tab-panel">
+        <div class="card">
+          <h2>SMRITI Architecture: Detect &rarr; Compress &rarr; Search</h2>
+          <p class="muted">SMRITI analyses CCTV footage on original quality first, preserves incident evidence losslessly, and compresses routine footage to cut storage costs without deleting video.</p>
+          <div class="guide-grid">
+            <div class="guide-step">
+              <div class="guide-num">01</div>
+              <h3>Original-Quality Analysis</h3>
+              <p>Streams uploaded footage in sliding 4-second windows (16 frames, 1s stride). A dual-head VideoMAE classifier + YOLOv8 specialist hooks detect abnormal events and build smoothed timestamped incidents.</p>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">02</div>
+              <h3>Priority H.265 Compression</h3>
+              <p>Maps every second into P0&ndash;P3 priorities. P0 incident segments (&plusmn;5s margin) are stream-copied with SHA-256 hashing &amp; CRF 14&ndash;18, then verified via SSIM/PSNR/VMAF and re-detection recall.</p>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">03</div>
+              <h3>Tiered Lifecycle &amp; Search</h3>
+              <p>Manages HOT, WARM, and COLD storage folders backed by SQLite so operators can search events by keyword across all tiers, with explicit retrieval notices for archived COLD footage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Priority &amp; Privacy Guardrails</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Scene Type</th>
+                  <th>Compression Policy</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="prio-pill prio-P0">P0</span></td>
+                  <td>Detected Incident (&plusmn;5s)</td>
+                  <td>Untouched stream copy + near-lossless H.265 (CRF 14&ndash;18)</td>
+                  <td>Evidentiary integrity &amp; 100% re-detection recall</td>
+                </tr>
+                <tr>
+                  <td><span class="prio-pill prio-P1">P1</span></td>
+                  <td>Uncertain / Neighbor</td>
+                  <td>Medium-high H.265 (CRF 22&ndash;26)</td>
+                  <td>Context preservation around anomalies</td>
+                </tr>
+                <tr>
+                  <td><span class="prio-pill prio-P2">P2</span></td>
+                  <td>Routine Active Motion</td>
+                  <td>Moderate H.265 (CRF 28&ndash;33)</td>
+                  <td>Balanced storage reduction on normal activity</td>
+                </tr>
+                <tr>
+                  <td><span class="prio-pill prio-P3">P3</span></td>
+                  <td>Routine Idle</td>
+                  <td>Aggressive H.265 + reduced fps/res (CRF 32&ndash;40)</td>
+                  <td>Maximum savings on empty/static scenes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin-top:12px;">
+            <strong>Privacy by Design:</strong> Face recognition and cross-camera biometric re-identification are intentionally excluded. All AI detections are assistive and require human operator confirmation.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

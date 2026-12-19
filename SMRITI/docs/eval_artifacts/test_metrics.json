@@ -1,0 +1,169 @@
+{
+  "checkpoint": "C:\\Users\\Navin\\Desktop\\SMRITI\\checkpoints\\video_classifier\\best.pt",
+  "backbone": "videomae",
+  "calibrated_val_threshold": 0.3,
+  "clip_level_binary": {
+    "accuracy": 0.7741,
+    "precision": 0.6589,
+    "recall": 0.5705,
+    "f1": 0.6115,
+    "roc_auc": 0.8532,
+    "pr_auc": 0.6821,
+    "normal_clips": 329,
+    "normal_hours": 0.366,
+    "false_positives": 44,
+    "false_positives_per_hour": 120.36
+  },
+  "video_level_binary": {
+    "num_videos": 48,
+    "accuracy": 0.7292,
+    "precision": 0.8929,
+    "recall": 0.7143,
+    "f1": 0.7937,
+    "roc_auc": 0.8264
+  },
+  "multiclass_clip_level": {
+    "accuracy": 0.7301,
+    "macro_f1": 0.4294,
+    "weighted_f1": 0.7098,
+    "per_class": {
+      "normal": {
+        "precision": 0.792,
+        "recall": 0.9027355623100304,
+        "f1-score": 0.84375,
+        "support": 329.0
+      },
+      "fight": {
+        "precision": 0.38461538461538464,
+        "recall": 0.5555555555555556,
+        "f1-score": 0.45454545454545453,
+        "support": 9.0
+      },
+      "robbery_theft": {
+        "precision": 0.6153846153846154,
+        "recall": 0.34782608695652173,
+        "f1-score": 0.4444444444444444,
+        "support": 69.0
+      },
+      "weapon_shooting": {
+        "precision": 0.4444444444444444,
+        "recall": 0.3076923076923077,
+        "f1-score": 0.36363636363636365,
+        "support": 13.0
+      },
+      "fire_explosion": {
+        "precision": 0.6956521739130435,
+        "recall": 0.42105263157894735,
+        "f1-score": 0.5245901639344263,
+        "support": 38.0
+      },
+      "accident": {
+        "precision": 0.3,
+        "recall": 0.5,
+        "f1-score": 0.375,
+        "support": 6.0
+      },
+      "vandalism_arrest": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 14.0
+      },
+      "accuracy": 0.7301255230125523,
+      "macro avg": {
+        "precision": 0.46172808833678397,
+        "recall": 0.43355173487048043,
+        "f1-score": 0.42942377522295555,
+        "support": 478.0
+      },
+      "weighted avg": {
+        "precision": 0.7123507056685154,
+        "recall": 0.7301255230125523,
+        "f1-score": 0.7097552818291981,
+        "support": 478.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "normal",
+      "fight",
+      "robbery_theft",
+      "weapon_shooting",
+      "fire_explosion",
+      "accident",
+      "vandalism_arrest"
+    ],
+    "confusion_matrix": [
+      [
+        297,
+        7,
+        12,
+        1,
+        5,
+        2,
+        5
+      ],
+      [
+        3,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        41,
+        1,
+        24,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        4,
+        1,
+        2,
+        3
+      ],
+      [
+        20,
+        0,
+        0,
+        0,
+        16,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        8,
+        0,
+        2,
+        4,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "temporal_localization_test_videos": {
+    "evaluated_videos": 20,
+    "mean_temporal_iou": 0.413,
+    "abnormal_videos_checked": 10,
+    "normal_hours_checked": 0.3545,
+    "normal_fp_events": 3,
+    "normal_fp_per_hour": 8.46
+  }
+}

@@ -1,0 +1,31 @@
+# Data & raw artifacts
+data/raw/
+data/processed/
+data/cache/
+storage/
+runs/
+checkpoints/
+weights/
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Frontend
+web/node_modules/
+web/dist/
+.DS_Store
+Thumbs.db

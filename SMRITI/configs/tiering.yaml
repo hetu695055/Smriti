@@ -1,0 +1,32 @@
+# NOTE: All retention numbers below are PLACEHOLDERS for the prototype.
+# Actual production values must be set by ICCC, legal, and police retention policy.
+
+storage_root: storage
+
+tiers:
+  hot:
+    path: storage/hot
+    keeps:
+      - all_incidents
+      - last_72h_everything
+    max_age_hours_routine: 72
+    description: "Fast storage (SSD/NVMe): instant search and playback"
+
+  warm:
+    path: storage/warm
+    keeps:
+      - routine_compressed_day3_to_day30
+      - incidents
+    min_age_hours_routine: 72
+    max_age_days_routine: 30
+    description: "Cheaper storage (HDD): slightly slower access"
+
+  cold:
+    path: storage/cold
+    keeps:
+      - incidents_long_term
+      - routine_recompressed_after_retention
+    incident_retention_days: 365   # PLACEHOLDER - ICCC/legal policy decides
+    routine_retention_days: 90     # PLACEHOLDER - ICCC/legal policy decides
+    recompress_routine_crf: 40
+    retrieval_delay_note: "Stored in COLD archive; retrieval may take longer"

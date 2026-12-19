@@ -1,0 +1,46 @@
+seed: 42
+
+data:
+  splits_dir: data/splits
+  manifest_path: data/splits/clips_manifest.csv
+  num_frames: 16
+  image_size: 224
+  clip_seconds: 4.0
+  min_frames_per_clip: 16
+
+model:
+  # Supported backbones: "videomae" (MCG-NJU/videomae-base-finetuned-kinetics),
+  # "r3d_18" (torchvision pretrained Kinetics-400), "mc3_18", "xclip"
+  backbone: videomae
+  pretrained_id: MCG-NJU/videomae-base-finetuned-kinetics
+  fallback_backbone: r3d_18
+  num_classes: 8
+  dropout: 0.3
+  gradient_checkpointing: true
+
+training:
+  output_dir: checkpoints/video_classifier
+  epochs: 8
+  batch_size: 2
+  grad_accum_steps: 8
+  num_workers: 0
+  lr_backbone: 2.0e-5
+  lr_head: 2.0e-4
+  weight_decay: 0.05
+  warmup_ratio: 0.1
+  label_smoothing: 0.1
+  fp16: true
+  binary_loss_weight: 1.2
+  multiclass_loss_weight: 0.8
+  early_stopping_patience: 4
+  max_train_clips_per_class: null
+  max_val_clips_per_class: null
+
+augmentation:
+  horizontal_flip_p: 0.5
+  brightness_jitter: 0.25
+  contrast_jitter: 0.25
+  gaussian_blur_p: 0.25
+  night_sim_p: 0.2
+  noise_std: 0.03
+  jpeg_artifact_p: 0.25
