@@ -14,3 +14,4 @@ This folder tracks progressive, professionally structured engineering phases for
 | 06 | HOT/WARM/COLD Storage Tiering & Global Search | [phase_06_storage_tiering_and_search.md](phase_06_storage_tiering_and_search.md) | Completed (2026-12-19) |
 | 07 | Operator Command-Center Web UI | [phase_07_operator_web_ui.md](phase_07_operator_web_ui.md) | Completed (2026-12-19) |
 | 08 | Edge ONNX Export & City-Scale Savings Modeling | [phase_08_edge_onnx_and_savings.md](phase_08_edge_onnx_and_savings.md) | Completed (2026-12-19) |
+| 09 | Automated Testing, Ethics & Production Readiness | [phase_09_testing_ethics_and_readiness.md](phase_09_testing_ethics_and_readiness.md) | Completed (2026-12-19) |
