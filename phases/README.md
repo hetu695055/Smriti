@@ -9,3 +9,4 @@ This folder tracks progressive, professionally structured engineering phases for
 | 01 | Project Architecture & Video Ingestion Pipeline | [phase_01_architecture_and_ingestion.md](phase_01_architecture_and_ingestion.md) | Completed (2026-12-19) |
 | 02 | Dual-Head VideoMAE & YOLOv8 Specialist Detection | [phase_02_dual_head_detection.md](phase_02_dual_head_detection.md) | Completed (2026-12-19) |
 | 03 | Temporal Smoothing, Hysteresis & Event Builder | [phase_03_temporal_smoothing_and_events.md](phase_03_temporal_smoothing_and_events.md) | Completed (2026-12-19) |
+| 04 | Priority-Based Smart Compression (H.265) | [phase_04_priority_smart_compression.md](phase_04_priority_smart_compression.md) | Completed (2026-12-19) |
